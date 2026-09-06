@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_9_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_9_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="backed up (the database)" />
+    <bpmn:task id="Activity_1" name="sent (a message)" />
+    <bpmn:task id="Activity_2" name="check (the CRM system)" />
+    <bpmn:task id="Activity_3" name="checked (it)" />
+    <bpmn:task id="Activity_4" name="sent (an alert)" />
+    <bpmn:exclusiveGateway id="Gateway_5" name="if" />
+    <bpmn:exclusiveGateway id="Gateway_6" name="otherwise" />
+    <bpmn:task id="Activity_7" name="reconcile with (the existing account defaulters table)" />
+    <bpmn:task id="Activity_8" name="check (the CRM system)" />
+    <bpmn:task id="Activity_9" name="register (all defaulting accounts and customers)" />
+    <bpmn:exclusiveGateway id="Gateway_10" name="If" />
+    <bpmn:exclusiveGateway id="Gateway_11" name="If" />
+    <bpmn:task id="Activity_12" name="send (another table of defaulting accounts)" />
+    <bpmn:task id="Activity_13" name="produce (another table of defaulting accounts)" />
+    <bpmn:exclusiveGateway id="Gateway_14" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_0" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_3" targetRef="Gateway_11" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_11" targetRef="Activity_2" name="no new records are found" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_2" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_11" targetRef="Activity_9" name="new returns exist" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_9" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_11" targetRef="Activity_13" name="the defaulting client codes have not been previously advised" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_13" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_12" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_5" targetRef="Gateway_14" name="completed by 2 : 30 pm" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_5" targetRef="Activity_4" name="it is not" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_4" targetRef="Gateway_14" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Activity_8" targetRef="Gateway_10" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_10" targetRef="Activity_7" name="new returns have been filed" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Gateway_10" targetRef="Gateway_6" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_7" targetRef="Gateway_6" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Gateway_6" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Gateway_14" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_1" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

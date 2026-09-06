@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_9_2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_9_2" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:endEvent id="EndEvent_2" name="end" />
+    <bpmn:task id="Activity_0" name="archive (a Mortgage offer)" />
+    <bpmn:task id="Activity_1" name="sends (a Mortgage offer)" />
+    <bpmn:task id="Activity_2" name="updated (the case details)" />
+    <bpmn:task id="Activity_3" name="archived (the work)" />
+    <bpmn:task id="Activity_4" name="updated (the case details)" />
+    <bpmn:task id="Activity_5" name="cancellation (the work)" />
+    <bpmn:task id="Activity_6" name="generated (a message)" />
+    <bpmn:exclusiveGateway id="Gateway_7" name="If" />
+    <bpmn:task id="Activity_8" name="waits for (a reply)" />
+    <bpmn:task id="Activity_9" name="cancellation (a Mortgage offer)" />
+    <bpmn:task id="Activity_10" name="moved (the case)" />
+    <bpmn:exclusiveGateway id="Gateway_11" name="If" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_1" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_8" targetRef="Gateway_11" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_11" targetRef="Activity_2" name="the customer calls or writes back declining the mortgage" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_2" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_3" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_11" targetRef="Activity_10" name="the customer sends back the completed offer documents and attaches all prerequisite documents" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_10" targetRef="Gateway_7" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_7" targetRef="Activity_6" name="all pre-requisite documents are not provided" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_11" targetRef="Activity_4" name="no answer is received after 2 weeks" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_4" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_0" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_5" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_6" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="FlowEnd_2" sourceRef="Activity_9" targetRef="EndEvent_2" />
+  </bpmn:process>
+</bpmn:definitions>

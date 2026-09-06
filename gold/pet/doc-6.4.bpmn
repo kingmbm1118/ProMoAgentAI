@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_6_4" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_6_4" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="participates (in exhibitions)" />
+    <bpmn:task id="Activity_1" name="acquire (the customer)" />
+    <bpmn:exclusiveGateway id="Gateway_2" name="If" />
+    <bpmn:task id="Activity_3" name="given (a detailed online presentation)" />
+    <bpmn:exclusiveGateway id="Gateway_4" name="If" />
+    <bpmn:exclusiveGateway id="Gateway_5" name="If" />
+    <bpmn:exclusiveGateway id="Gateway_6" name="Sometimes" />
+    <bpmn:exclusiveGateway id="Gateway_7" name="if" />
+    <bpmn:task id="Activity_8" name="waiting for (the customer to come back to us)" />
+    <bpmn:task id="Activity_9" name="calling" />
+    <bpmn:task id="Activity_10" name="buy (details for cold calls)" />
+    <bpmn:task id="Activity_11" name="calling" />
+    <bpmn:task id="Activity_12" name="determine (contact details)" />
+    <bpmn:task id="Activity_13" name="leave (him)" />
+    <bpmn:task id="Activity_14" name="asking" />
+    <bpmn:task id="Activity_15" name="creation (a quotation)" />
+    <bpmn:task id="Activity_16" name="know (somebody , who is interested in the product)" />
+    <bpmn:task id="Activity_17" name="determining (the contact person)" />
+    <bpmn:exclusiveGateway id="Gateway_18" name="" />
+    <bpmn:exclusiveGateway id="Gateway_19" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_12" targetRef="Gateway_6" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Gateway_6" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_10" targetRef="Gateway_18" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_6" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_0" targetRef="Gateway_18" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_6" targetRef="Activity_16" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_16" targetRef="Gateway_18" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_11" targetRef="Activity_17" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_17" targetRef="Activity_14" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_14" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_5" targetRef="Gateway_7" name="this is not the case" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_5" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_7" targetRef="Activity_13" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_7" targetRef="Activity_1" name="the potential project budget is huge" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_1" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Gateway_2" targetRef="Activity_3" name="the customer is interested in the end" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Activity_3" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_8" targetRef="Gateway_4" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Gateway_4" targetRef="Activity_9" name="we are not contacted within 2 weeks" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Gateway_4" targetRef="Gateway_19" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_9" targetRef="Gateway_19" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Gateway_18" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Gateway_19" targetRef="Activity_15" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_13" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_15" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

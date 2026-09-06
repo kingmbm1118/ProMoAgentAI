@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_4_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_4_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="makes a full inquiry" />
+    <bpmn:task id="Activity_1" name="put through (the doctor)" />
+    <bpmn:exclusiveGateway id="Gateway_2" name="For" />
+    <bpmn:task id="Activity_3" name="plans (a meeting with the patient)" />
+    <bpmn:task id="Activity_4" name="registered (Additional observations)" />
+    <bpmn:task id="Activity_5" name="done (This notice)" />
+    <bpmn:task id="Activity_6" name="prepares" />
+    <bpmn:task id="Activity_7" name="formulate (a treatment plan)" />
+    <bpmn:task id="Activity_8" name="puts (a copy of these notes)" />
+    <bpmn:task id="Activity_9" name="stores (the assignment of each patient of the assignment list)" />
+    <bpmn:task id="Activity_10" name="received (this copy)" />
+    <bpmn:task id="Activity_11" name="provide (a list of these patients)" />
+    <bpmn:task id="Activity_12" name="recorded (This information)" />
+    <bpmn:task id="Activity_13" name="takes place (a staff meeting)" />
+    <bpmn:task id="Activity_14" name="inform" />
+    <bpmn:task id="Activity_15" name="puts (the patient)" />
+    <bpmn:task id="Activity_16" name="created (a patient file)" />
+    <bpmn:task id="Activity_17" name="added (The new patient)" />
+    <bpmn:task id="Activity_18" name="stored (The registration form)" />
+    <bpmn:task id="Activity_19" name="added (The standard checklist)" />
+    <bpmn:task id="Activity_20" name="passes (the produced registration cards)" />
+    <bpmn:task id="Activity_21" name="added (the information)" />
+    <bpmn:task id="Activity_22" name="assigns (all new patients)" />
+    <bpmn:task id="Activity_23" name="sends (a letter)" />
+    <bpmn:task id="Activity_24" name="handed in (this form)" />
+    <bpmn:task id="Activity_25" name="recorded (The assignments)" />
+    <bpmn:task id="Activity_26" name="determined (the medical file of the patient)" />
+    <bpmn:task id="Activity_27" name="printed (the information on the form)" />
+    <bpmn:task id="Activity_28" name="added (This information)" />
+    <bpmn:task id="Activity_29" name="produced (two registration cards)" />
+    <bpmn:task id="Activity_30" name="add (the copy)" />
+    <bpmn:task id="Activity_31" name="plans (the first meeting)" />
+    <bpmn:task id="Activity_32" name="inquires (the name and residence of the patient)" />
+    <bpmn:task id="Activity_33" name="types out (these tapes)" />
+    <bpmn:exclusiveGateway id="Gateway_34" name="For each patient for which" />
+    <bpmn:exclusiveGateway id="Gateway_35" name="if" />
+    <bpmn:task id="Activity_36" name="stored (the information on the form)" />
+    <bpmn:task id="Activity_37" name="examined (the patient)" />
+    <bpmn:exclusiveGateway id="Gateway_38" name="" />
+    <bpmn:exclusiveGateway id="Gateway_39" name="" />
+    <bpmn:exclusiveGateway id="Gateway_40" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_5" targetRef="Activity_32" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_32" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_1" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_0" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_12" targetRef="Activity_24" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_24" targetRef="Activity_36" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_36" targetRef="Activity_27" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_27" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_2" targetRef="Activity_16" name="new patients" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_2" targetRef="Gateway_39" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_16" targetRef="Activity_18" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_18" targetRef="Activity_29" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Activity_29" targetRef="Activity_17" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_17" targetRef="Gateway_39" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_13" targetRef="Activity_22" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_22" targetRef="Activity_25" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Activity_25" targetRef="Activity_26" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_26" targetRef="Activity_28" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Activity_28" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Activity_9" targetRef="Activity_20" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_20" targetRef="Gateway_34" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Gateway_34" targetRef="Activity_6" name="the medical file is required" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Gateway_34" targetRef="Gateway_38" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Activity_6" targetRef="Activity_23" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Activity_23" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Activity_10" targetRef="Activity_14" />
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Activity_14" targetRef="Activity_30" />
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Activity_30" targetRef="Gateway_38" />
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Activity_3" targetRef="Activity_37" />
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Activity_37" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Activity_4" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Activity_8" targetRef="Activity_19" />
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="Activity_19" targetRef="Gateway_35" />
+    <bpmn:sequenceFlow id="Flow_33" sourceRef="Activity_31" targetRef="Activity_33" />
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Gateway_35" targetRef="Activity_31" name="required has been received" />
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Gateway_35" targetRef="Gateway_40" />
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Activity_33" targetRef="Activity_21" />
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Activity_21" targetRef="Gateway_40" />
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Activity_15" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_39" sourceRef="Activity_11" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_40" sourceRef="Gateway_38" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_41" sourceRef="Gateway_39" targetRef="Activity_13" />
+    <bpmn:sequenceFlow id="Flow_42" sourceRef="Gateway_40" targetRef="Activity_15" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_7" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

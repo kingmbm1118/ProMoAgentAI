@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_1_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_1_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:parallelGateway id="Gateway_0" name="While" />
+    <bpmn:exclusiveGateway id="Gateway_1" name="if" />
+    <bpmn:task id="Activity_2" name="debits (the guest ’ s account)" />
+    <bpmn:task id="Activity_3" name="delivers (it)" />
+    <bpmn:task id="Activity_4" name="doing (their tasks)" />
+    <bpmn:task id="Activity_5" name="readies (a cart)" />
+    <bpmn:task id="Activity_6" name="takes down (the order)" />
+    <bpmn:task id="Activity_7" name="wait (to do the billing)" />
+    <bpmn:task id="Activity_8" name="submits (an order ticket)" />
+    <bpmn:task id="Activity_9" name="assigns (the order)" />
+    <bpmn:task id="Activity_10" name="gives (an order)" />
+    <bpmn:task id="Activity_11" name="returning (the guest ’ s account)" />
+    <bpmn:task id="Activity_12" name="calls" />
+    <bpmn:exclusiveGateway id="Gateway_13" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_12" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_6" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_8" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_10" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_9" targetRef="Gateway_0" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_0" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_0" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_4" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_5" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_3" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_11" targetRef="Gateway_1" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_1" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_1" targetRef="Activity_7" name="he has another order to prepare or deliver" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_13" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_2" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_7" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_10_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_10_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="performs (the equipment acquisition and / or equipment changes)" />
+    <bpmn:task id="Activity_1" name="verifies (the deregistration)" />
+    <bpmn:task id="Activity_2" name="informs (about the assignment of the GO)" />
+    <bpmn:task id="Activity_3" name="confirmes (the continuation)" />
+    <bpmn:task id="Activity_4" name="deregisters" />
+    <bpmn:exclusiveGateway id="Gateway_5" name="If" />
+    <bpmn:task id="Activity_6" name="confirms (the deregistration of the MPOO)" />
+    <bpmn:task id="Activity_7" name="assigns (the GO as MPO)" />
+    <bpmn:task id="Activity_8" name="rejects (the deregistration of the MPOO)" />
+    <bpmn:task id="Activity_9" name="informs (about the end of the assignment of the MPOO and the beginning of the assignment of the GO)" />
+    <bpmn:task id="Activity_10" name="prepares (the readmission of the measuring point)" />
+    <bpmn:task id="Activity_11" name="informs (about the assignment of the GO)" />
+    <bpmn:exclusiveGateway id="Gateway_12" name="or" />
+    <bpmn:exclusiveGateway id="Gateway_13" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_4" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_1" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_12" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_12" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_6" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_10" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_5" targetRef="Activity_3" name="the GO binds the MPOO to continue the operation" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_5" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_3" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_0" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_7" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_9" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Activity_2" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_13" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_8" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_11" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

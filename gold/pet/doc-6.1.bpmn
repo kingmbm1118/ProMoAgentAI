@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_6_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_6_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="sent back (the copy of the invoice)" />
+    <bpmn:task id="Activity_1" name="forwards (the copy of the invoice)" />
+    <bpmn:task id="Activity_2" name="notes (the corresponding cost center at the ACME AG and the related cost center managers for each position)" />
+    <bpmn:task id="Activity_3" name="inspection (These)" />
+    <bpmn:task id="Activity_4" name="reviews (the content)" />
+    <bpmn:task id="Activity_5" name="receiving (the copy of the invoice)" />
+    <bpmn:task id="Activity_6" name="closes (the instance in `` ACME financial accounting ``)" />
+    <bpmn:task id="Activity_7" name="proceede (the clarification with the vendor)" />
+    <bpmn:task id="Activity_8" name="identifies (the charging suppliers)" />
+    <bpmn:task id="Activity_9" name="moves back (The copy of the invoice including the docket)" />
+    <bpmn:task id="Activity_10" name="resolved (it)" />
+    <bpmn:exclusiveGateway id="Gateway_11" name="If" />
+    <bpmn:task id="Activity_12" name="returns (the copy of the invoice)" />
+    <bpmn:task id="Activity_13" name="go (The docket and the copy of the invoice)" />
+    <bpmn:task id="Activity_14" name="sent back" />
+    <bpmn:task id="Activity_15" name="check (it)" />
+    <bpmn:task id="Activity_16" name="gives (payment instructions)" />
+    <bpmn:task id="Activity_17" name="receives (invoices)" />
+    <bpmn:task id="Activity_18" name="received (These)" />
+    <bpmn:task id="Activity_19" name="makes (the commercial audit)" />
+    <bpmn:exclusiveGateway id="Gateway_20" name="Should" />
+    <bpmn:task id="Activity_21" name="forwarded (These)" />
+    <bpmn:task id="Activity_22" name="rejects (the AP)" />
+    <bpmn:task id="Activity_23" name="passed on (the copy of the invoice)" />
+    <bpmn:task id="Activity_24" name="notes (his code)" />
+    <bpmn:task id="Activity_25" name="consults" />
+    <bpmn:task id="Activity_26" name="creates (a new instance)" />
+    <bpmn:task id="Activity_27" name="checks (the invoice items)" />
+    <bpmn:exclusiveGateway id="Gateway_28" name="if" />
+    <bpmn:task id="Activity_29" name="sent (The docket and the copy of the invoice)" />
+    <bpmn:task id="Activity_30" name="sent (the copy of the invoice)" />
+    <bpmn:task id="Activity_31" name="issues (the approval for payment)" />
+    <bpmn:exclusiveGateway id="Gateway_32" name="Should" />
+    <bpmn:exclusiveGateway id="Gateway_33" name="" />
+    <bpmn:exclusiveGateway id="Gateway_34" name="" />
+    <bpmn:exclusiveGateway id="Gateway_35" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_17" targetRef="Activity_18" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_18" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_21" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_3" targetRef="Activity_21" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_8" targetRef="Activity_26" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_26" targetRef="Activity_27" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_27" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_2" targetRef="Activity_13" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_13" targetRef="Activity_29" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_29" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_4" targetRef="Gateway_32" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_5" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_32" targetRef="Activity_24" name="everything be in order" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_24" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_12" targetRef="Gateway_28" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Gateway_28" targetRef="Activity_23" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Gateway_28" targetRef="Activity_14" name="all items are marked correct" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_14" targetRef="Gateway_33" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Gateway_32" targetRef="Activity_22" name="inconsistencies exist" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Activity_22" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_0" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Activity_7" targetRef="Gateway_33" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Gateway_32" targetRef="Activity_25" name="necessary" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Activity_25" targetRef="Activity_30" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Activity_30" targetRef="Gateway_33" />
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Activity_1" targetRef="Activity_19" />
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Activity_19" targetRef="Activity_31" />
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Activity_31" targetRef="Gateway_11" />
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Gateway_11" targetRef="Activity_15" name="the bill amount exceeds EUR 20" />
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Gateway_11" targetRef="Gateway_34" />
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Activity_15" targetRef="Gateway_34" />
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Activity_9" targetRef="Gateway_20" />
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="Gateway_20" targetRef="Activity_10" name="there be a complaint during the commercial audit" />
+    <bpmn:sequenceFlow id="Flow_33" sourceRef="Gateway_20" targetRef="Gateway_35" />
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Activity_10" targetRef="Gateway_35" />
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Activity_16" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Gateway_33" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Gateway_34" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Gateway_35" targetRef="Activity_16" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_17" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_6" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_23" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

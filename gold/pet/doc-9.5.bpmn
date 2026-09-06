@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_9_5" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_9_5" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:endEvent id="EndEvent_2" name="end" />
+    <bpmn:task id="Activity_0" name="require (approval)" />
+    <bpmn:task id="Activity_1" name="goes (the reimbursement)" />
+    <bpmn:task id="Activity_2" name="receive (a rejection notice)" />
+    <bpmn:task id="Activity_3" name="receives (an email cancellation notice)" />
+    <bpmn:exclusiveGateway id="Gateway_4" name="whereas" />
+    <bpmn:task id="Activity_5" name="receive (an approval in progress email)" />
+    <bpmn:exclusiveGateway id="Gateway_6" name="if" />
+    <bpmn:task id="Activity_7" name="reviewed (The report)" />
+    <bpmn:exclusiveGateway id="Gateway_8" name="In case of" />
+    <bpmn:task id="Activity_9" name="created (a new account)" />
+    <bpmn:task id="Activity_10" name="received (the Expense Report)" />
+    <bpmn:exclusiveGateway id="Gateway_11" name="If" />
+    <bpmn:task id="Activity_12" name="re-submit (the expense report)" />
+    <bpmn:task id="Activity_13" name="approved (The report)" />
+    <bpmn:exclusiveGateway id="Gateway_14" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_10" targetRef="Gateway_6" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_9" targetRef="Gateway_14" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_6" targetRef="Activity_9" name="the employee does not already have one" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_6" targetRef="Gateway_14" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_7" targetRef="Gateway_4" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_4" targetRef="Activity_13" name="Amounts under $200" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_4" targetRef="Activity_0" name="amounts equal to or over $200" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_0" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_8" targetRef="Activity_2" name="rejection" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_8" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_8" targetRef="Activity_5" name="the request is not completed in 7 days" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_5" targetRef="Gateway_11" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_11" targetRef="Activity_3" name="the request is not finished within 30 days" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_3" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_12" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Gateway_14" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_1" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_2" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="FlowEnd_2" sourceRef="Activity_13" targetRef="EndEvent_2" />
+  </bpmn:process>
+</bpmn:definitions>

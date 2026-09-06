@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_6_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_6_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="takes care (the implementation)" />
+    <bpmn:task id="Activity_1" name="get (a new order)" />
+    <bpmn:exclusiveGateway id="Gateway_2" name="or" />
+    <bpmn:task id="Activity_3" name="transferred (the data)" />
+    <bpmn:task id="Activity_4" name="creates (a list of parts)" />
+    <bpmn:task id="Activity_5" name="entered (it)" />
+    <bpmn:task id="Activity_6" name="checked (the order)" />
+    <bpmn:task id="Activity_7" name="determines (the necessary parts and quantities as well as the delivery date)" />
+    <bpmn:task id="Activity_8" name="procured" />
+    <bpmn:task id="Activity_9" name="receive (a notice)" />
+    <bpmn:exclusiveGateway id="Gateway_10" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_1" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_7" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_5" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_4" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_3" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_8" targetRef="Gateway_10" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_2" targetRef="Activity_8" name="any parts are missing" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_2" targetRef="Gateway_10" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_9" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_0" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_10" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_6" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

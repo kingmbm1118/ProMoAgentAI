@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_10_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_10_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="reviews (the dismissal)" />
+    <bpmn:exclusiveGateway id="Gateway_1" name="or" />
+    <bpmn:task id="Activity_2" name="confirmes (the dismissal)" />
+    <bpmn:task id="Activity_3" name="sents (the dismissal)" />
+    <bpmn:task id="Activity_4" name="opposes (the dismissal)" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_3" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_0" targetRef="Gateway_1" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_1" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_1" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_2" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_4" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

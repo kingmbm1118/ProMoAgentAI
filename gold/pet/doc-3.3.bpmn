@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_3_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_3_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="proceeds (the claim handling process)" />
+    <bpmn:task id="Activity_1" name="checked (This recommendation)" />
+    <bpmn:task id="Activity_2" name="registered (a claim)" />
+    <bpmn:task id="Activity_3" name="writes (a settlement recommendation)" />
+    <bpmn:exclusiveGateway id="Gateway_4" name="If" />
+    <bpmn:task id="Activity_5" name="mark (the claim)" />
+    <bpmn:task id="Activity_6" name="examined (it)" />
+    <bpmn:task id="Activity_7" name="sent back (it)" />
+    <bpmn:exclusiveGateway id="Gateway_8" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_2" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_6" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_3" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_1" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_5" targetRef="Gateway_4" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_4" targetRef="Activity_7" name="the claim is marked as Not OK" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_7" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_4" targetRef="Activity_0" name="the claim is OK" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_8" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_0" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

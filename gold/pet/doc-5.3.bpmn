@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_5_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_5_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:endEvent id="EndEvent_2" name="end" />
+    <bpmn:task id="Activity_0" name="selected (a vendor)" />
+    <bpmn:task id="Activity_1" name="choose (a different vendor)" />
+    <bpmn:task id="Activity_2" name="returned (it)" />
+    <bpmn:task id="Activity_3" name="send (a purchase order)" />
+    <bpmn:task id="Activity_4" name="registered (the requirement)" />
+    <bpmn:exclusiveGateway id="Gateway_5" name="If" />
+    <bpmn:task id="Activity_6" name="approve or ask for a change , or reject (the request)" />
+    <bpmn:task id="Activity_7" name="send (a notification)" />
+    <bpmn:task id="Activity_8" name="go (it)" />
+    <bpmn:task id="Activity_9" name="select (a vendor)" />
+    <bpmn:task id="Activity_10" name="confirmed (a vendor)" />
+    <bpmn:task id="Activity_11" name="generate (a purchase order)" />
+    <bpmn:exclusiveGateway id="Gateway_12" name="If" />
+    <bpmn:task id="Activity_13" name="submits (an office supply request)" />
+    <bpmn:task id="Activity_14" name="wait for (the product to be delivered)" />
+    <bpmn:task id="Activity_15" name="received (the request)" />
+    <bpmn:task id="Activity_16" name="making (quotations)" />
+    <bpmn:task id="Activity_17" name="review (the comments for the change request)" />
+    <bpmn:exclusiveGateway id="Gateway_18" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_13" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_4" targetRef="Activity_15" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_15" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_6" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_5" targetRef="Activity_7" name="the request is rejected" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_5" targetRef="Activity_2" name="the request is asked to make a change" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_2" targetRef="Activity_17" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_5" targetRef="Activity_8" name="the request is approved" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_8" targetRef="Activity_16" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_16" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_9" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_12" targetRef="Activity_1" name="the vendor is not valid in the system" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_12" targetRef="Gateway_18" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_1" targetRef="Gateway_18" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_0" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_10" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Activity_11" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_3" targetRef="Activity_14" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Gateway_18" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_13" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_7" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_14" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="FlowEnd_2" sourceRef="Activity_17" targetRef="EndEvent_2" />
+  </bpmn:process>
+</bpmn:definitions>

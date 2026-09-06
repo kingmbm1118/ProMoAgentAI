@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.ensemble_weights.json
+*.db
+*.sqlite3
+.venv/
+venv/
+batch_output/
+.DS_Store

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_5_4" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_5_4" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:endEvent id="EndEvent_2" name="end" />
+    <bpmn:exclusiveGateway id="Gateway_0" name="If" />
+    <bpmn:task id="Activity_1" name="submits (an expense report)" />
+    <bpmn:task id="Activity_2" name="confirmed (the payment)" />
+    <bpmn:task id="Activity_3" name="approves or rejects (the report)" />
+    <bpmn:task id="Activity_4" name="edit (it)" />
+    <bpmn:task id="Activity_5" name="purchases (a product or service)" />
+    <bpmn:task id="Activity_6" name="accepts (the expenses)" />
+    <bpmn:exclusiveGateway id="Gateway_7" name="If" />
+    <bpmn:task id="Activity_8" name="checks (the receipts)" />
+    <bpmn:task id="Activity_9" name="reviews (the expense report)" />
+    <bpmn:task id="Activity_10" name="sends (it)" />
+    <bpmn:task id="Activity_11" name="goes (it)" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_5" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_1" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_9" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_3" targetRef="Gateway_7" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_7" targetRef="Activity_4" name="the supervisor rejects the report" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_7" targetRef="Activity_11" name="the supervisor approves the report" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_11" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_8" targetRef="Gateway_0" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_0" targetRef="Activity_6" name="all is in order" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_6" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_0" targetRef="Activity_10" name="receipts are missing or do not match the report" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_2" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_4" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="FlowEnd_2" sourceRef="Activity_10" targetRef="EndEvent_2" />
+  </bpmn:process>
+</bpmn:definitions>

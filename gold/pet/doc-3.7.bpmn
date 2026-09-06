@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_3_7" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_3_7" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="put (The Police Report)" />
+    <bpmn:task id="Activity_1" name="informed (the outcome)" />
+    <bpmn:task id="Activity_2" name="searched (The Police Report)" />
+    <bpmn:task id="Activity_3" name="calculates (an initial claim estimate)" />
+    <bpmn:task id="Activity_4" name="creates (an Action Plan)" />
+    <bpmn:task id="Activity_5" name="negotiate (a settlement)" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_2" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_0" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_3" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_4" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_5" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_1" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

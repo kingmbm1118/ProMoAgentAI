@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_8_2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_8_2" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="requests (a correction)" />
+    <bpmn:task id="Activity_1" name="post (the job)" />
+    <bpmn:exclusiveGateway id="Gateway_2" name="Sometimes" />
+    <bpmn:task id="Activity_3" name="reported (a vacancy)" />
+    <bpmn:exclusiveGateway id="Gateway_4" name="it can also happen that" />
+    <bpmn:task id="Activity_5" name="waiting (the approval)" />
+    <bpmn:task id="Activity_6" name="ask" />
+    <bpmn:task id="Activity_7" name="submit (it)" />
+    <bpmn:exclusiveGateway id="Gateway_8" name="If" />
+    <bpmn:task id="Activity_9" name="submitting (the job description)" />
+    <bpmn:task id="Activity_10" name="create (a job description from the information)" />
+    <bpmn:task id="Activity_11" name="correct (the description)" />
+    <bpmn:exclusiveGateway id="Gateway_12" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_3" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_10" targetRef="Gateway_2" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_2" targetRef="Activity_6" name="there is still confusion in the message" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_2" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_6" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_9" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_5" targetRef="Gateway_4" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_4" targetRef="Activity_0" name="the department does not approve it" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_4" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_0" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_11" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_7" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_8" targetRef="Activity_1" name="the description is finally approved" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_12" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_1" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_2_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_2_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="fix (problem)" />
+    <bpmn:task id="Activity_1" name="sent back (the actual service performance)" />
+    <bpmn:task id="Activity_2" name="created (the problem resolution report)" />
+    <bpmn:task id="Activity_3" name="determined (the necessary counter measures)" />
+    <bpmn:task id="Activity_4" name="sent out (the problem resolution report)" />
+    <bpmn:task id="Activity_5" name="determines (the significance of the customer)" />
+    <bpmn:task id="Activity_6" name="sent out (the detailed problem report)" />
+    <bpmn:task id="Activity_7" name="perceives (her subscribed service)" />
+    <bpmn:task id="Activity_8" name="reported (an SLA violation rebate)" />
+    <bpmn:task id="Activity_9" name="perform (the analysis)" />
+    <bpmn:task id="Activity_10" name="sent (A list with all the problem parameters)" />
+    <bpmn:task id="Activity_11" name="create (a request)" />
+    <bpmn:task id="Activity_12" name="creation (the problem resolution report)" />
+    <bpmn:exclusiveGateway id="Gateway_13" name="For the case" />
+    <bpmn:task id="Activity_14" name="created (a notification)" />
+    <bpmn:task id="Activity_15" name="create (a trouble report)" />
+    <bpmn:exclusiveGateway id="Gateway_16" name="In case" />
+    <bpmn:task id="Activity_17" name="undertake (corrective actions)" />
+    <bpmn:task id="Activity_18" name="receives (the detailed problem report)" />
+    <bpmn:task id="Activity_19" name="received (the restoration request)" />
+    <bpmn:task id="Activity_20" name="tracked (all possible errors)" />
+    <bpmn:task id="Activity_21" name="created (a report)" />
+    <bpmn:task id="Activity_22" name="created (a trouble-shooting report)" />
+    <bpmn:task id="Activity_23" name="deals (with violations of quality in services)" />
+    <bpmn:task id="Activity_24" name="sent (This message)" />
+    <bpmn:task id="Activity_25" name="prepares (the final status report)" />
+    <bpmn:task id="Activity_26" name="sent out (This report)" />
+    <bpmn:parallelGateway id="Gateway_27" name="two concurrent activities are triggered" />
+    <bpmn:task id="Activity_28" name="receives (the report)" />
+    <bpmn:task id="Activity_29" name="compared (the problem report)" />
+    <bpmn:task id="Activity_30" name="checked (it)" />
+    <bpmn:task id="Activity_31" name="identify (the extent and the details of the service degradation)" />
+    <bpmn:task id="Activity_32" name="included (trouble report)" />
+    <bpmn:task id="Activity_33" name="sent back (a status report)" />
+    <bpmn:task id="Activity_34" name="sent (The detailed problem report)" />
+    <bpmn:task id="Activity_35" name="received (The trouble-shooting report)" />
+    <bpmn:task id="Activity_36" name="investigates (the problem)" />
+    <bpmn:task id="Activity_37" name="receives (the actual service performance)" />
+    <bpmn:task id="Activity_38" name="sent out (The report)" />
+    <bpmn:task id="Activity_39" name="created (a detailed problem report)" />
+    <bpmn:exclusiveGateway id="Gateway_40" name="If" />
+    <bpmn:task id="Activity_41" name="enters (a problem report)" />
+    <bpmn:task id="Activity_42" name="adjust (the billing)" />
+    <bpmn:exclusiveGateway id="Gateway_43" name="In case" />
+    <bpmn:task id="Activity_44" name="analyzed (this)" />
+    <bpmn:task id="Activity_45" name="undertaken (corrective actions)" />
+    <bpmn:task id="Activity_46" name="created (a trouble report)" />
+    <bpmn:exclusiveGateway id="Gateway_47" name="" />
+    <bpmn:exclusiveGateway id="Gateway_48" name="" />
+    <bpmn:exclusiveGateway id="Gateway_49" name="" />
+    <bpmn:exclusiveGateway id="Gateway_50" name="" />
+    <bpmn:exclusiveGateway id="Gateway_51" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_7" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_10" targetRef="Activity_41" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_41" targetRef="Activity_29" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_29" targetRef="Activity_31" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_31" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_3" targetRef="Gateway_47" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_5" targetRef="Gateway_43" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_43" targetRef="Activity_0" name="the customer is premium" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_43" targetRef="Gateway_47" name="the customer is of certain significance" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_43" targetRef="Activity_39" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_39" targetRef="Activity_34" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_34" targetRef="Activity_23" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Activity_23" targetRef="Activity_36" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_36" targetRef="Gateway_16" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Gateway_16" targetRef="Activity_6" name="Service Management assesses the problem to be not analyzable by themselves" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_6" targetRef="Gateway_48" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Gateway_16" targetRef="Activity_9" name="Service Management is sure they can analyze it" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_9" targetRef="Activity_15" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Activity_15" targetRef="Gateway_48" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Activity_18" targetRef="Activity_30" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_30" targetRef="Gateway_40" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Gateway_40" targetRef="Activity_14" name="no problems are detected" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Activity_14" targetRef="Gateway_49" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Gateway_40" targetRef="Activity_44" name="a problem is detected" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Activity_44" targetRef="Activity_46" />
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Activity_46" targetRef="Gateway_49" />
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Activity_32" targetRef="Activity_33" />
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Activity_33" targetRef="Activity_25" />
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Activity_25" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Gateway_13" targetRef="Activity_1" name="no problem was detected at all" />
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Activity_1" targetRef="Gateway_50" />
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Gateway_13" targetRef="Activity_17" name="minor corrective actions are required" />
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="Activity_17" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_33" sourceRef="Activity_2" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Activity_4" targetRef="Gateway_50" />
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Gateway_13" targetRef="Activity_11" name="automatic resource restoration from Resource Provisioning is required" />
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Activity_11" targetRef="Activity_24" />
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Activity_24" targetRef="Activity_19" />
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Activity_19" targetRef="Activity_20" />
+    <bpmn:sequenceFlow id="Flow_39" sourceRef="Activity_20" targetRef="Activity_45" />
+    <bpmn:sequenceFlow id="Flow_40" sourceRef="Activity_45" targetRef="Activity_22" />
+    <bpmn:sequenceFlow id="Flow_41" sourceRef="Activity_22" targetRef="Activity_26" />
+    <bpmn:sequenceFlow id="Flow_42" sourceRef="Activity_26" targetRef="Activity_35" />
+    <bpmn:sequenceFlow id="Flow_43" sourceRef="Activity_35" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_44" sourceRef="Activity_12" targetRef="Gateway_50" />
+    <bpmn:sequenceFlow id="Flow_45" sourceRef="Activity_37" targetRef="Gateway_27" />
+    <bpmn:sequenceFlow id="Flow_46" sourceRef="Gateway_27" targetRef="Activity_21" />
+    <bpmn:sequenceFlow id="Flow_47" sourceRef="Gateway_27" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_48" sourceRef="Activity_21" targetRef="Gateway_51" />
+    <bpmn:sequenceFlow id="Flow_49" sourceRef="Activity_8" targetRef="Activity_42" />
+    <bpmn:sequenceFlow id="Flow_50" sourceRef="Activity_42" targetRef="Gateway_51" />
+    <bpmn:sequenceFlow id="Flow_51" sourceRef="Activity_38" targetRef="Activity_28" />
+    <bpmn:sequenceFlow id="Flow_52" sourceRef="Gateway_47" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_53" sourceRef="Gateway_48" targetRef="Activity_18" />
+    <bpmn:sequenceFlow id="Flow_54" sourceRef="Gateway_49" targetRef="Activity_32" />
+    <bpmn:sequenceFlow id="Flow_55" sourceRef="Gateway_50" targetRef="Activity_37" />
+    <bpmn:sequenceFlow id="Flow_56" sourceRef="Gateway_51" targetRef="Activity_38" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_0" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_28" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

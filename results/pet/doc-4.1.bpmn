@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_doc_4_1" targetNamespace="http://promoagentai/pet">
+  <bpmn:process id="Process_doc_4_1" isExecutable="false">
+    <bpmn:task id="Activity_1_3" name="done (the family doctor)">
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_2_3" name="inquires (The secretarial worker)">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_3_10" name="put through (the nursing officer responsible)">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_4_3" name="makes a full inquiry (The nursing officer)">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_5_3" name="recorded (The nursing officer)">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_6_10" name="handed in (the secretarial office)">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_7_8" name="stored (the secretarial office)">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_7_15" name="printed (the secretarial office)">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_8_0" name="For" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_8_8" name="created (the secretarial office)">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_9_13" name="stored (the secretarial office)">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_11_9" name="produced (the secretarial office)">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_13_4" name="added (the secretarial office)">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_14_15" name="takes place">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_16_6" name="assigns (the team-leader)">
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_20_3" name="recorded (the team-leader)">
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_20_10" name="handed (the team-leader)">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_21_8" name="determined (the secretarial office)">
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_22_3" name="added (the secretarial office)">
+      <bpmn:incoming>Flow_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_23_3" name="stores (The secretarial office)">
+      <bpmn:incoming>Flow_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_24_1" name="passes (It)">
+      <bpmn:incoming>Flow_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_26_0" name="For each patient for which" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_25</bpmn:outgoing>
+      <bpmn:outgoing>Flow_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_26_14" name="prepares (the secretarial office)">
+      <bpmn:incoming>Flow_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_27</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_26_16" name="sends (the secretarial office)">
+      <bpmn:incoming>Flow_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_27_6" name="received">
+      <bpmn:incoming>Flow_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_29</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_27_12" name="inform (the secretarial office)">
+      <bpmn:incoming>Flow_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_30</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_27_17" name="add (the secretarial office)">
+      <bpmn:incoming>Flow_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_28_3" name="plans (The first intaker)">
+      <bpmn:incoming>Flow_26</bpmn:incoming>
+      <bpmn:incoming>Flow_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_32</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_29_8" name="examined (The first intaker)">
+      <bpmn:incoming>Flow_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_33</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_30_3" name="registered (The first intaker)">
+      <bpmn:incoming>Flow_33</bpmn:incoming>
+      <bpmn:outgoing>Flow_34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_31_7" name="puts (the first intaker)">
+      <bpmn:incoming>Flow_34</bpmn:incoming>
+      <bpmn:outgoing>Flow_35</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_32_5" name="added (the first intaker)">
+      <bpmn:incoming>Flow_35</bpmn:incoming>
+      <bpmn:outgoing>Flow_36</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_33_3" name="plans (The second intaker)">
+      <bpmn:outgoing>Flow_37</bpmn:outgoing>
+      <bpmn:incoming>Flow_38</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_33_15" name="if" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_36</bpmn:incoming>
+      <bpmn:outgoing>Flow_38</bpmn:outgoing>
+      <bpmn:outgoing>Flow_39</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_35_3" name="types out (The secretarial office)">
+      <bpmn:incoming>Flow_37</bpmn:incoming>
+      <bpmn:outgoing>Flow_40</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_35_13" name="added (The secretarial office)">
+      <bpmn:incoming>Flow_40</bpmn:incoming>
+      <bpmn:outgoing>Flow_41</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_36_21" name="puts (the secretarial office)">
+      <bpmn:incoming>Flow_39</bpmn:incoming>
+      <bpmn:incoming>Flow_41</bpmn:incoming>
+      <bpmn:outgoing>Flow_42</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_37_8" name="provide (they)">
+      <bpmn:incoming>Flow_42</bpmn:incoming>
+      <bpmn:outgoing>Flow_43</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_38_19" name="formulate (the first and second intaker together with the team-leader and the attending psychiatrist)">
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:incoming>Flow_43</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:startEvent id="StartEvent_0" name="Start">
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:startEvent id="StartEvent_1" name="Start">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="EndEvent_0" name="End">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndEvent_1" name="End">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="StartEvent_0" targetRef="Activity_1_3" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Activity_20_10" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_38_19" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_20_10" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_1_3" targetRef="Activity_2_3" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_2_3" targetRef="Activity_3_10" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_3_10" targetRef="Activity_4_3" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_4_3" targetRef="Activity_5_3" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_5_3" targetRef="Activity_6_10" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_6_10" targetRef="Activity_7_8" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_7_8" targetRef="Activity_7_15" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_7_15" targetRef="Gateway_8_0" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_8_0" targetRef="Activity_8_8" name="new patients">
+      <bpmn:conditionExpression>new patients</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_8_0" targetRef="Activity_14_15" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_8_8" targetRef="Activity_9_13" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_9_13" targetRef="Activity_11_9" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Activity_11_9" targetRef="Activity_13_4" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Activity_13_4" targetRef="Activity_14_15" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Activity_14_15" targetRef="Activity_16_6" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Activity_16_6" targetRef="Activity_20_3" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_20_3" targetRef="Activity_21_8" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Activity_21_8" targetRef="Activity_22_3" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Activity_22_3" targetRef="Activity_23_3" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Activity_23_3" targetRef="Activity_24_1" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Activity_24_1" targetRef="Gateway_26_0" />
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Gateway_26_0" targetRef="Activity_26_14" name="the medical file is required">
+      <bpmn:conditionExpression>the medical file is required</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Gateway_26_0" targetRef="Activity_28_3" />
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Activity_26_14" targetRef="Activity_26_16" />
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Activity_26_16" targetRef="Activity_27_6" />
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Activity_27_6" targetRef="Activity_27_12" />
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Activity_27_12" targetRef="Activity_27_17" />
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Activity_27_17" targetRef="Activity_28_3" />
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="Activity_28_3" targetRef="Activity_29_8" />
+    <bpmn:sequenceFlow id="Flow_33" sourceRef="Activity_29_8" targetRef="Activity_30_3" />
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Activity_30_3" targetRef="Activity_31_7" />
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Activity_31_7" targetRef="Activity_32_5" />
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Activity_32_5" targetRef="Gateway_33_15" />
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Activity_33_3" targetRef="Activity_35_3" />
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Gateway_33_15" targetRef="Activity_33_3" name="required has been received">
+      <bpmn:conditionExpression>required has been received</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_39" sourceRef="Gateway_33_15" targetRef="Activity_36_21" />
+    <bpmn:sequenceFlow id="Flow_40" sourceRef="Activity_35_3" targetRef="Activity_35_13" />
+    <bpmn:sequenceFlow id="Flow_41" sourceRef="Activity_35_13" targetRef="Activity_36_21" />
+    <bpmn:sequenceFlow id="Flow_42" sourceRef="Activity_36_21" targetRef="Activity_37_8" />
+    <bpmn:sequenceFlow id="Flow_43" sourceRef="Activity_37_8" targetRef="Activity_38_19" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_doc_4_1">
+      <bpmndi:BPMNShape id="StartEvent_0_di" bpmnElement="StartEvent_0">
+        <dc:Bounds x="60" y="80" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="60" y="210" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1_3_di" bpmnElement="Activity_1_3">
+        <dc:Bounds x="260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_20_10_di" bpmnElement="Activity_20_10">
+        <dc:Bounds x="260" y="210" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_2_3_di" bpmnElement="Activity_2_3">
+        <dc:Bounds x="460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="460" y="210" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_3_10_di" bpmnElement="Activity_3_10">
+        <dc:Bounds x="660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_4_3_di" bpmnElement="Activity_4_3">
+        <dc:Bounds x="860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_5_3_di" bpmnElement="Activity_5_3">
+        <dc:Bounds x="1060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_6_10_di" bpmnElement="Activity_6_10">
+        <dc:Bounds x="1260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_7_8_di" bpmnElement="Activity_7_8">
+        <dc:Bounds x="1460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_7_15_di" bpmnElement="Activity_7_15">
+        <dc:Bounds x="1660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_8_0_di" bpmnElement="Gateway_8_0">
+        <dc:Bounds x="1860" y="80" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_8_8_di" bpmnElement="Activity_8_8">
+        <dc:Bounds x="2060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_9_13_di" bpmnElement="Activity_9_13">
+        <dc:Bounds x="2260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11_9_di" bpmnElement="Activity_11_9">
+        <dc:Bounds x="2460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13_4_di" bpmnElement="Activity_13_4">
+        <dc:Bounds x="2660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14_15_di" bpmnElement="Activity_14_15">
+        <dc:Bounds x="2860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16_6_di" bpmnElement="Activity_16_6">
+        <dc:Bounds x="3060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_20_3_di" bpmnElement="Activity_20_3">
+        <dc:Bounds x="3260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_21_8_di" bpmnElement="Activity_21_8">
+        <dc:Bounds x="3460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_22_3_di" bpmnElement="Activity_22_3">
+        <dc:Bounds x="3660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_23_3_di" bpmnElement="Activity_23_3">
+        <dc:Bounds x="3860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_24_1_di" bpmnElement="Activity_24_1">
+        <dc:Bounds x="4060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_26_0_di" bpmnElement="Gateway_26_0">
+        <dc:Bounds x="4260" y="80" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_26_14_di" bpmnElement="Activity_26_14">
+        <dc:Bounds x="4460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_26_16_di" bpmnElement="Activity_26_16">
+        <dc:Bounds x="4660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_27_6_di" bpmnElement="Activity_27_6">
+        <dc:Bounds x="4860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_27_12_di" bpmnElement="Activity_27_12">
+        <dc:Bounds x="5060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_27_17_di" bpmnElement="Activity_27_17">
+        <dc:Bounds x="5260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_28_3_di" bpmnElement="Activity_28_3">
+        <dc:Bounds x="5460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_29_8_di" bpmnElement="Activity_29_8">
+        <dc:Bounds x="5660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_30_3_di" bpmnElement="Activity_30_3">
+        <dc:Bounds x="5860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_31_7_di" bpmnElement="Activity_31_7">
+        <dc:Bounds x="6060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_32_5_di" bpmnElement="Activity_32_5">
+        <dc:Bounds x="6260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_33_15_di" bpmnElement="Gateway_33_15">
+        <dc:Bounds x="6460" y="80" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_33_3_di" bpmnElement="Activity_33_3">
+        <dc:Bounds x="6660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_35_3_di" bpmnElement="Activity_35_3">
+        <dc:Bounds x="6860" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_35_13_di" bpmnElement="Activity_35_13">
+        <dc:Bounds x="7060" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_36_21_di" bpmnElement="Activity_36_21">
+        <dc:Bounds x="7260" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_37_8_di" bpmnElement="Activity_37_8">
+        <dc:Bounds x="7460" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_38_19_di" bpmnElement="Activity_38_19">
+        <dc:Bounds x="7660" y="80" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0_di" bpmnElement="EndEvent_0">
+        <dc:Bounds x="7860" y="80" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0">
+        <di:waypoint x="96" y="98" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="96" y="228" />
+        <di:waypoint x="260" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="7780" y="120" />
+        <di:waypoint x="7860" y="98" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="380" y="250" />
+        <di:waypoint x="460" y="228" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="380" y="120" />
+        <di:waypoint x="460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="580" y="120" />
+        <di:waypoint x="660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="780" y="120" />
+        <di:waypoint x="860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="980" y="120" />
+        <di:waypoint x="1060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1180" y="120" />
+        <di:waypoint x="1260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1380" y="120" />
+        <di:waypoint x="1460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1580" y="120" />
+        <di:waypoint x="1660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1780" y="120" />
+        <di:waypoint x="1860" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1910" y="105" />
+        <di:waypoint x="2060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1910" y="105" />
+        <di:waypoint x="2860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="2180" y="120" />
+        <di:waypoint x="2260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="2380" y="120" />
+        <di:waypoint x="2460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="2580" y="120" />
+        <di:waypoint x="2660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="2780" y="120" />
+        <di:waypoint x="2860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="2980" y="120" />
+        <di:waypoint x="3060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="3180" y="120" />
+        <di:waypoint x="3260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="3380" y="120" />
+        <di:waypoint x="3460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21">
+        <di:waypoint x="3580" y="120" />
+        <di:waypoint x="3660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22">
+        <di:waypoint x="3780" y="120" />
+        <di:waypoint x="3860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23">
+        <di:waypoint x="3980" y="120" />
+        <di:waypoint x="4060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24">
+        <di:waypoint x="4180" y="120" />
+        <di:waypoint x="4260" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25">
+        <di:waypoint x="4310" y="105" />
+        <di:waypoint x="4460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26">
+        <di:waypoint x="4310" y="105" />
+        <di:waypoint x="5460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27">
+        <di:waypoint x="4580" y="120" />
+        <di:waypoint x="4660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28">
+        <di:waypoint x="4780" y="120" />
+        <di:waypoint x="4860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29">
+        <di:waypoint x="4980" y="120" />
+        <di:waypoint x="5060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30">
+        <di:waypoint x="5180" y="120" />
+        <di:waypoint x="5260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31">
+        <di:waypoint x="5380" y="120" />
+        <di:waypoint x="5460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32">
+        <di:waypoint x="5580" y="120" />
+        <di:waypoint x="5660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_33_di" bpmnElement="Flow_33">
+        <di:waypoint x="5780" y="120" />
+        <di:waypoint x="5860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_34_di" bpmnElement="Flow_34">
+        <di:waypoint x="5980" y="120" />
+        <di:waypoint x="6060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_35_di" bpmnElement="Flow_35">
+        <di:waypoint x="6180" y="120" />
+        <di:waypoint x="6260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_36_di" bpmnElement="Flow_36">
+        <di:waypoint x="6380" y="120" />
+        <di:waypoint x="6460" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_37_di" bpmnElement="Flow_37">
+        <di:waypoint x="6780" y="120" />
+        <di:waypoint x="6860" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_38_di" bpmnElement="Flow_38">
+        <di:waypoint x="6510" y="105" />
+        <di:waypoint x="6660" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_39_di" bpmnElement="Flow_39">
+        <di:waypoint x="6510" y="105" />
+        <di:waypoint x="7260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_40_di" bpmnElement="Flow_40">
+        <di:waypoint x="6980" y="120" />
+        <di:waypoint x="7060" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_41_di" bpmnElement="Flow_41">
+        <di:waypoint x="7180" y="120" />
+        <di:waypoint x="7260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_42_di" bpmnElement="Flow_42">
+        <di:waypoint x="7380" y="120" />
+        <di:waypoint x="7460" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_43_di" bpmnElement="Flow_43">
+        <di:waypoint x="7580" y="120" />
+        <di:waypoint x="7660" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

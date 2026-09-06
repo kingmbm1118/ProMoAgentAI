@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_1_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_1_1" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:parallelGateway id="Gateway_0" name="In the meantime" />
+    <bpmn:task id="Activity_1" name="prepares (everything)" />
+    <bpmn:task id="Activity_2" name="checks (the required quantity of each part)" />
+    <bpmn:task id="Activity_3" name="assembles (the bicycle)" />
+    <bpmn:task id="Activity_4" name="accept (the order)" />
+    <bpmn:task id="Activity_5" name="informed" />
+    <bpmn:task id="Activity_6" name="receives (an order)" />
+    <bpmn:exclusiveGateway id="Gateway_7" name="or" />
+    <bpmn:exclusiveGateway id="Gateway_8" name="If" />
+    <bpmn:task id="Activity_9" name="ships (the bicycle)" />
+    <bpmn:exclusiveGateway id="Gateway_10" name="If" />
+    <bpmn:task id="Activity_11" name="processes (the part list of the order)" />
+    <bpmn:task id="Activity_12" name="reserved (it)" />
+    <bpmn:task id="Activity_13" name="back-ordered (it)" />
+    <bpmn:task id="Activity_14" name="reject (the order)" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_6" targetRef="Gateway_7" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Gateway_7" targetRef="Activity_14" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Gateway_7" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_4" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_5" targetRef="Gateway_0" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_11" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_2" targetRef="Gateway_10" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_10" targetRef="Activity_12" name="the part is available in-house" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_12" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_10" targetRef="Activity_13" name="it is not available" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_13" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_0" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_0" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Activity_1" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Gateway_8" targetRef="Activity_3" name="the storehouse has successfully reserved or back-ordered every item of the part list" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_3" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_9" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_14" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

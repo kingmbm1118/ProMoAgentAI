@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_2_2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_2_2" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:endEvent id="EndEvent_2" name="end" />
+    <bpmn:task id="Activity_0" name="received (The customer data)" />
+    <bpmn:exclusiveGateway id="Gateway_1" name="In the case of" />
+    <bpmn:task id="Activity_2" name="withdraw (the switch contract)" />
+    <bpmn:task id="Activity_3" name="confirm (it)" />
+    <bpmn:task id="Activity_4" name="checked (it)" />
+    <bpmn:task id="Activity_5" name="demand (the resolution of the conflict)" />
+    <bpmn:task id="Activity_6" name="transmits (his data)" />
+    <bpmn:task id="Activity_7" name="checked (The switch-over request)" />
+    <bpmn:task id="Activity_8" name="check (the contract details)" />
+    <bpmn:task id="Activity_9" name="created (a new customer object)" />
+    <bpmn:exclusiveGateway id="Gateway_10" name="In case of" />
+    <bpmn:exclusiveGateway id="Gateway_11" name="either" />
+    <bpmn:task id="Activity_12" name="entered (a customer data object)" />
+    <bpmn:parallelGateway id="Gateway_13" name="At the same time" />
+    <bpmn:task id="Activity_14" name="check (the contract documents)" />
+    <bpmn:task id="Activity_15" name="creates (the final billing)" />
+    <bpmn:task id="Activity_16" name="creates (a CIS contract)" />
+    <bpmn:exclusiveGateway id="Gateway_17" name="In case" />
+    <bpmn:task id="Activity_18" name="sent out (a confirmation document)" />
+    <bpmn:task id="Activity_19" name="communicates" />
+    <bpmn:task id="Activity_20" name="carries out (the termination of the sales agreement)" />
+    <bpmn:task id="Activity_21" name="transmits (the power meter data)" />
+    <bpmn:task id="Activity_22" name="analyzed (the causing issues)" />
+    <bpmn:task id="Activity_23" name="sends (it)" />
+    <bpmn:task id="Activity_24" name="generated (the contract documents)" />
+    <bpmn:task id="Activity_25" name="compared (it)" />
+    <bpmn:task id="Activity_26" name="sent out (A request)" />
+    <bpmn:task id="Activity_27" name="receiving (the meter data)" />
+    <bpmn:task id="Activity_28" name="imports (the meter data)" />
+    <bpmn:task id="Activity_29" name="corrected (these)" />
+    <bpmn:exclusiveGateway id="Gateway_30" name="In case of" />
+    <bpmn:task id="Activity_31" name="inform" />
+    <bpmn:task id="Activity_32" name="prepare (the contract documents for the power supplier switch)" />
+    <bpmn:task id="Activity_33" name="sends (the final billing)" />
+    <bpmn:task id="Activity_34" name="computes (the final billing)" />
+    <bpmn:task id="Activity_35" name="resolved (the causing issues)" />
+    <bpmn:task id="Activity_36" name="transmits (a response comment)" />
+    <bpmn:exclusiveGateway id="Gateway_37" name="" />
+    <bpmn:exclusiveGateway id="Gateway_38" name="" />
+    <bpmn:exclusiveGateway id="Gateway_39" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_6" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_0" targetRef="Activity_12" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_12" targetRef="Activity_25" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_25" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_4" targetRef="Gateway_10" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_10" targetRef="Activity_29" name="any errors" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_10" targetRef="Gateway_17" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_29" targetRef="Gateway_17" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_17" targetRef="Activity_9" name="the customer does not exist in the customer data base" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_17" targetRef="Gateway_37" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_9" targetRef="Activity_32" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_32" targetRef="Gateway_37" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Activity_14" targetRef="Gateway_30" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_30" targetRef="Activity_22" name="a negative response" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Activity_22" targetRef="Activity_35" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Activity_35" targetRef="Activity_24" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Activity_24" targetRef="Gateway_37" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Gateway_30" targetRef="Activity_18" name="a positive response" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Activity_18" targetRef="Activity_26" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Activity_26" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Activity_7" targetRef="Activity_36" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Activity_36" targetRef="Gateway_1" />
+    <bpmn:sequenceFlow id="Flow_22" sourceRef="Gateway_1" targetRef="Activity_31" name="supplier concurrence" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Activity_31" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_24" sourceRef="Activity_5" targetRef="Activity_19" />
+    <bpmn:sequenceFlow id="Flow_25" sourceRef="Activity_19" targetRef="Activity_20" />
+    <bpmn:sequenceFlow id="Flow_26" sourceRef="Gateway_1" targetRef="Activity_16" name="there are not any objections by the grid operator" />
+    <bpmn:sequenceFlow id="Flow_27" sourceRef="Activity_16" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_28" sourceRef="Activity_8" targetRef="Gateway_11" />
+    <bpmn:sequenceFlow id="Flow_29" sourceRef="Gateway_11" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_30" sourceRef="Gateway_11" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_31" sourceRef="Activity_3" targetRef="Gateway_38" />
+    <bpmn:sequenceFlow id="Flow_32" sourceRef="Activity_21" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_33" sourceRef="Gateway_13" targetRef="Gateway_38" />
+    <bpmn:sequenceFlow id="Flow_34" sourceRef="Gateway_13" targetRef="Activity_34" />
+    <bpmn:sequenceFlow id="Flow_35" sourceRef="Gateway_13" targetRef="Activity_15" />
+    <bpmn:sequenceFlow id="Flow_36" sourceRef="Activity_34" targetRef="Activity_23" />
+    <bpmn:sequenceFlow id="Flow_37" sourceRef="Activity_23" targetRef="Gateway_39" />
+    <bpmn:sequenceFlow id="Flow_38" sourceRef="Activity_15" targetRef="Activity_33" />
+    <bpmn:sequenceFlow id="Flow_39" sourceRef="Activity_33" targetRef="Gateway_39" />
+    <bpmn:sequenceFlow id="Flow_40" sourceRef="Activity_27" targetRef="Activity_28" />
+    <bpmn:sequenceFlow id="Flow_41" sourceRef="Gateway_37" targetRef="Activity_14" />
+    <bpmn:sequenceFlow id="Flow_42" sourceRef="Gateway_38" targetRef="Activity_21" />
+    <bpmn:sequenceFlow id="Flow_43" sourceRef="Gateway_39" targetRef="Activity_27" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_2" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_20" targetRef="EndEvent_1" />
+    <bpmn:sequenceFlow id="FlowEnd_2" sourceRef="Activity_28" targetRef="EndEvent_2" />
+  </bpmn:process>
+</bpmn:definitions>

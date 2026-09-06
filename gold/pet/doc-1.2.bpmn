@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_1_2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_1_2" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:endEvent id="EndEvent_1" name="end" />
+    <bpmn:task id="Activity_0" name="checks (the defect)" />
+    <bpmn:task id="Activity_1" name="configures (the software)" />
+    <bpmn:task id="Activity_2" name="repair (the hardware)" />
+    <bpmn:task id="Activity_3" name="brings in" />
+    <bpmn:task id="Activity_4" name="executed (another arbitrary repair activity)" />
+    <bpmn:exclusiveGateway id="Gateway_5" name="If" />
+    <bpmn:task id="Activity_6" name="takes (her computer)" />
+    <bpmn:exclusiveGateway id="Gateway_7" name="If" />
+    <bpmn:task id="Activity_8" name="tested (the proper system functionality)" />
+    <bpmn:task id="Activity_9" name="hands out (a repair cost calculation)" />
+    <bpmn:task id="Activity_10" name="checks (the software)" />
+    <bpmn:task id="Activity_11" name="check (the hardware)" />
+    <bpmn:parallelGateway id="Gateway_12" name="whereas" />
+    <bpmn:exclusiveGateway id="Gateway_13" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_3" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_0" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_9" targetRef="Gateway_7" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_7" targetRef="Gateway_12" name="the customer decides that the costs are acceptable" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_7" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_11" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_2" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_12" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Gateway_12" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_10" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_1" targetRef="Gateway_13" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_8" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_5" targetRef="Activity_4" name="an error is detected" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_13" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_4" targetRef="EndEvent_0" />
+    <bpmn:sequenceFlow id="FlowEnd_1" sourceRef="Activity_6" targetRef="EndEvent_1" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_1_4" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_1_4" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="fix (the issue price)" />
+    <bpmn:task id="Activity_1" name="receive (clearance)" />
+    <bpmn:task id="Activity_2" name="arrange (a road show)" />
+    <bpmn:task id="Activity_3" name="offer (it)" />
+    <bpmn:task id="Activity_4" name="makes (the decision to go public)" />
+    <bpmn:parallelGateway id="Gateway_5" name="While" />
+    <bpmn:task id="Activity_6" name="prepare (a registration statement for the approval of the Securities and Exchange Commission ( SEC ))" />
+    <bpmn:task id="Activity_7" name="check" />
+    <bpmn:task id="Activity_8" name="select (the underwriters)" />
+    <bpmn:task id="Activity_9" name="enter (into a firm commitment to buy the stock)" />
+    <bpmn:task id="Activity_10" name="awaiting (approval)" />
+    <bpmn:task id="Activity_11" name="firm up (the issue price)" />
+    <bpmn:exclusiveGateway id="Gateway_12" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_4" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_8" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_6" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_7" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Gateway_5" targetRef="Activity_10" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Gateway_5" targetRef="Activity_11" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_10" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_11" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_2" targetRef="Gateway_12" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_1" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_0" targetRef="Activity_9" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_9" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Gateway_12" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_3" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

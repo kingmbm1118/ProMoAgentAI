@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_3_2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_3_2" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="distributed (the Judgeis Lawlist)" />
+    <bpmn:task id="Activity_1" name="tracked (the files)" />
+    <bpmn:task id="Activity_2" name="handed (these)" />
+    <bpmn:task id="Activity_3" name="conducted (the directions hearings)" />
+    <bpmn:exclusiveGateway id="Gateway_4" name="If" />
+    <bpmn:parallelGateway id="Gateway_5" name="meantime" />
+    <bpmn:task id="Activity_6" name="checked (the files which have yet to be processed)" />
+    <bpmn:task id="Activity_7" name="initiated (a search)" />
+    <bpmn:exclusiveGateway id="Gateway_8" name="" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_6" targetRef="Gateway_4" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Gateway_4" targetRef="Activity_7" name="some files are missing" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_7" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_4" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_1" targetRef="Gateway_5" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_2" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Gateway_5" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Gateway_5" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_0" targetRef="Gateway_8" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_8" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_3" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_doc_9_3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_doc_9_3" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_0" name="start" />
+    <bpmn:endEvent id="EndEvent_0" name="end" />
+    <bpmn:task id="Activity_0" name="rechecks (all dates)" />
+    <bpmn:task id="Activity_1" name="advise (of any conflicts)" />
+    <bpmn:task id="Activity_2" name="sent (The final schedule of meeting dates)" />
+    <bpmn:task id="Activity_3" name="suggests (modifications)" />
+    <bpmn:task id="Activity_4" name="checks (the dates)" />
+    <bpmn:task id="Activity_5" name="adds (draft dates)" />
+    <bpmn:task id="Activity_6" name="check (their diaries)" />
+    <bpmn:task id="Activity_7" name="drafts (a schedule of meetings)" />
+    <bpmn:task id="Activity_8" name="looks for (potential conflicts)" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="Activity_7" targetRef="Activity_5" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Activity_5" targetRef="Activity_4" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_4" targetRef="Activity_3" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_3" targetRef="Activity_0" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_0" targetRef="Activity_8" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_8" targetRef="Activity_2" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_2" targetRef="Activity_6" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_6" targetRef="Activity_1" />
+    <bpmn:sequenceFlow id="FlowStart_0" sourceRef="StartEvent_0" targetRef="Activity_7" />
+    <bpmn:sequenceFlow id="FlowEnd_0" sourceRef="Activity_1" targetRef="EndEvent_0" />
+  </bpmn:process>
+</bpmn:definitions>
